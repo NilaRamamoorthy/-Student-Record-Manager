@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h4 mb-3">Delete Student</h1>
+<div class="alert alert-warning">
+  Are you sure you want to delete <strong>{{ object }}</strong>?
+</div>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Yes, delete</button>
+  <a class="btn btn-secondary" href="{% url 'students:student-list' %}">Cancel</a>
+</form>
+{% endblock %}

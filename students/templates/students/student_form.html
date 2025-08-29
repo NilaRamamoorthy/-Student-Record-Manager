@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">{{ form.instance.pk|yesno:"Edit Student,Add Student" }}</h1>
+<form method="post" class="card">
+  <div class="card-body">
+    {% csrf_token %}
+    {{ form.as_p }}
+  </div>
+  <div class="card-footer d-flex gap-2">
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" href="{% url 'students:student-list' %}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

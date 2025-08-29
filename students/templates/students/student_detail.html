@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Student Detail</h1>
+<div class="card">
+  <div class="card-body">
+    <dl class="row">
+      <dt class="col-sm-3">Name</dt><dd class="col-sm-9">{{ student.name }}</dd>
+      <dt class="col-sm-3">Roll No</dt><dd class="col-sm-9">{{ student.roll_no }}</dd>
+      <dt class="col-sm-3">Course</dt><dd class="col-sm-9">{{ student.course }}</dd>
+      <dt class="col-sm-3">Age</dt><dd class="col-sm-9">{{ student.age }}</dd>
+    </dl>
+    <div class="d-flex gap-2">
+      <a class="btn btn-secondary" href="{% url 'students:student-edit' student.pk %}">Edit</a>
+      <a class="btn btn-outline-danger" href="{% url 'students:student-delete' student.pk %}">Delete</a>
+      <a class="btn btn-link" href="{% url 'students:student-list' %}">Back</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
